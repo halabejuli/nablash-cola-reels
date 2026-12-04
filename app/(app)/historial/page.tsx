@@ -99,7 +99,7 @@ export default function Historial() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-niebla/20 text-left">
-                  {["Reel", "Clips", "Estructura", "Estado", "Quién", "Fecha", ""].map((h) => (
+                  {["Reel", "Nombre", "Clips", "Estructura", "Estado", "Quién", "Fecha", ""].map((h) => (
                     <th key={h} className="nb-label px-4 py-3">{h}</th>
                   ))}
                 </tr>
@@ -108,6 +108,12 @@ export default function Historial() {
                 {rows.map((r) => (
                   <tr key={r.key}>
                     <td className="px-4 py-3 font-bold whitespace-nowrap">Reel{r.n}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-semibold whitespace-nowrap">{reelName(r.n, r.parts)}</span>
+                        <CopyButton text={reelName(r.n, r.parts)} label="Copiar" variant="ghost" />
+                      </div>
+                    </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">{r.parts.map((c) => <Chip key={c} code={c} />)}</div>
                     </td>
