@@ -11,7 +11,7 @@ cada reel cambia todos sus clips respecto del anterior y las rondas rotan entre 
 |---|---|
 | `DATABASE_URL` | Postgres (Neon). Vercel la carga sola al conectar Neon desde Storage. |
 | `APP_PASSWORD` | Contraseña para entrar a la web. |
-| `SESSION_SECRET` | Texto largo y aleatorio para firmar la sesión. |
+| `SESSION_SECRET` | Opcional. Texto aleatorio para firmar la sesión (si no está, usa uno derivado de la base). |
 
 Las tablas (`nr_config` y `nr_reels`) se crean solas la primera vez.
 

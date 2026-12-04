@@ -6,7 +6,7 @@ export const COOKIE = "nr_session";
 
 const token = () =>
   createHash("sha256")
-    .update(`${process.env.APP_PASSWORD ?? ""}:${process.env.SESSION_SECRET ?? "dev"}`)
+    .update(`${process.env.APP_PASSWORD ?? ""}:${process.env.SESSION_SECRET || process.env.DATABASE_URL || "dev"}`)
     .digest("hex");
 
 /** Sin APP_PASSWORD configurada (desarrollo local) la web queda abierta. */
