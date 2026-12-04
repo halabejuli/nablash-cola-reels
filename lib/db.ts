@@ -3,7 +3,7 @@ import { neon } from "@neondatabase/serverless";
 import { Config, DEFAULT_CONFIG, Reel, normalizeConfig } from "./engine";
 
 // Con DATABASE_URL usa Postgres (Neon). Sin ella (desarrollo local) guarda en memoria.
-const url = process.env.DATABASE_URL;
+const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.STORAGE_URL;
 const sql = url ? neon(url) : null;
 
 type Mem = { config: Config; reels: Map<string, Reel> };
