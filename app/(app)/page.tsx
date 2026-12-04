@@ -1,9 +1,7 @@
 "use client";
-import Link from "next/link";
 import { ArrowRight, Check, Loader2, Play, SkipForward } from "lucide-react";
 import { useStore } from "@/components/store";
 import { Btn, Card, Chip, CopyButton, PageTitle } from "@/components/ui";
-import { Timeline } from "@/components/timeline";
 import {
   LABEL,
   enabledStructs,
@@ -23,7 +21,6 @@ export default function Ahora() {
   const size = roundSize(config);
   const prev = p && p.k > 0 ? plannedAt(config, p.index - 1) : null;
   const swaps = p ? swapsFrom(prev, p) : null;
-  const changed = new Set((swaps ?? []).map((s) => s.pos));
   const name = p ? reelName(p.n, p.parts.map((x) => x.c)) : "";
   const doing = reels.filter((r) => r.status === "haciendo").sort((a, b) => a.n - b.n);
   const total = enabledStructs(config).reduce((a, s) => a + totalCombos(config, s.id), 0);
@@ -40,7 +37,7 @@ export default function Ahora() {
     <>
       <PageTitle
         title="Ahora"
-        sub="El próximo reel que te toca editar, con lo que tenés que cambiar en Premiere."
+        sub="El próximo reel que te toca editar y qué clips cambiás."
         right={
           <div className="flex gap-6 text-right">
             <div>
@@ -58,8 +55,7 @@ export default function Ahora() {
       {!p ? (
         <Card>
           <p className="py-10 text-center text-pizarra">
-            No hay reels para editar. Revisá que tengas estructuras prendidas y clips cargados en{" "}
-            <Link href="/clips" className="font-semibold underline">Clips y textos</Link>.
+            No quedan reels para editar.
           </p>
         </Card>
       ) : (
@@ -117,14 +113,13 @@ export default function Ahora() {
             </div>
           </section>
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-2">
-            <Card title="Qué hacés en Premiere">
+          <div className="mt-5">
+            <Card title="Qué hacés">
               <ol className="space-y-4">
                 {(swaps
                   ? [
                       <>
                         Duplicá <b>{reelName(prev!.n, prev!.parts.map((x) => x.c))}</b>
-                        <Sub>Panel Proyecto → clic derecho → Duplicar</Sub>
                       </>,
                       <>
                         Renombrala <b>{name}</b>
@@ -142,7 +137,6 @@ export default function Ahora() {
                             </div>
                           ))}
                         </div>
-                        <Sub>Seleccioná el clip nuevo en la bandeja → clic derecho sobre el viejo en el timeline → Reemplazar con clip → Desde la bandeja (o Option/Alt + arrastrar)</Sub>
                       </>,
                     ]
                   : [
@@ -183,9 +177,6 @@ export default function Ahora() {
                     </li>
                   ))}
               </ol>
-            </Card>
-            <Card title="Así queda la secuencia" help="El clip con borde terracota es el que cambia respecto del reel anterior.">
-              <Timeline p={p} config={config} changed={changed} />
             </Card>
           </div>
         </>

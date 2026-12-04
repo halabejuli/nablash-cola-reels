@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clapperboard, History, Layers, LogOut, Settings2, Wrench } from "lucide-react";
+import { Clapperboard, History, Layers, LogOut } from "lucide-react";
 import { useStore } from "./store";
 
 const NAV = [
@@ -9,10 +9,6 @@ const NAV = [
     { href: "/", label: "Ahora", icon: Clapperboard },
     { href: "/ronda", label: "Ronda actual", icon: Layers },
     { href: "/historial", label: "Historial", icon: History },
-  ] },
-  { section: "Ajustes", items: [
-    { href: "/clips", label: "Clips y textos", icon: Settings2 },
-    { href: "/premiere", label: "Preparar Premiere", icon: Wrench },
   ] },
 ];
 
